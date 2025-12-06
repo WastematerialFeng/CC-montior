@@ -1,0 +1,58 @@
+# ClaudeCode API监控配置文件
+
+# 代理服务器配置
+proxy:
+  port: 8080  # 代理监听端口
+  host: localhost  # 代理主机地址
+
+# 数据库配置
+database:
+  path: ~/.claude-monitor/data.db  # SQLite数据库文件路径
+
+# 告警配置
+alerts:
+  enabled: true  # 是否启用告警
+  daily_limit: 1000  # 每日最大调用次数
+  monthly_cost_limit: 100.0  # 月度费用上限（元）
+  error_rate_threshold: 10.0  # 错误率阈值（%）
+
+# 模型定价配置（每千Token价格，单位：元）
+pricing:
+  glm-4:
+    input: 0.05  # 输入Token价格
+    output: 0.15  # 输出Token价格
+  glm-4-turbo:
+    input: 0.025
+    output: 0.075
+  glm-3-turbo:
+    input: 0.005
+    output: 0.015
+  chatglm3:
+    input: 0.005
+    output: 0.015
+
+# 日志配置
+logging:
+  level: INFO  # 日志级别
+  file: ~/.claude-monitor/logs/monitor.log  # 日志文件路径
+  max_size: 10MB  # 最大文件大小
+  backup_count: 5  # 保留的备份文件数量
+
+# 显示配置
+display:
+  currency: CNY  # 货币单位
+  date_format: "%Y-%m-%d %H:%M:%S"  # 日期格式
+  timezone: Asia/Shanghai  # 时区
+
+# 导出配置
+export:
+  default_format: csv  # 默认导出格式
+  include_raw_response: false  # 是否包含原始响应数据
+  max_records: 10000  # 最大导出记录数
+
+# 图表配置
+charts:
+  theme: default  # 图表主题
+  dpi: 300  # 图表分辨率
+  width: 1200  # 图表宽度
+  height: 800  # 图表高度
